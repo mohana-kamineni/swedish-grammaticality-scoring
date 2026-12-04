@@ -1,0 +1,27 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Downloaded raw data, external corpora, and derived local splits
+data/raw/
+data/external/
+data/processed/
+
+# Cached embeddings, model binaries, and experimental configs
+artifacts/*.npz
+artifacts/*.npy
+artifacts/*.joblib
+artifacts/selected_model/*.joblib
+
+# Detailed test predictions, labels, and local evaluation dumps
+scores.jsonl
+reports/official_eval_scores.jsonl
+reports/test_scores_*.jsonl
+reports/stage3_val_predictions.json
+reports/stage4_evaluation_report.json
+
+# Local publication staging folders (published separately to HF Hub)
+staging/

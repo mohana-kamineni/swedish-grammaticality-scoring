@@ -1,0 +1,56 @@
+{
+  "model_id": "AI-Sweden-Models/ModernBERT-base",
+  "model_revision": "0bf738233da3c1bd32bc88cdbeb2c2c01dbac0eb",
+  "max_length": 128,
+  "pooling": "attention_mask_mean",
+  "batch_size": 8,
+  "device": "cpu",
+  "seed": 42,
+  "splits": {
+    "official_train": {
+      "path": "artifacts\\embeddings_official_train.npz",
+      "source_path": "data\\processed\\official_train.jsonl",
+      "source_sha256": "d00d23fc098b501f297a2a9d3f282bb7393365e953afb893e4b081c1153c3033",
+      "cache_sha256": "3080461bea07977297028df36134c691569d333dd5ee4afe4ff25ada4e14a79c",
+      "n_samples": 385,
+      "shape": [
+        385,
+        768
+      ],
+      "dtype": "float32",
+      "extraction_sec": 6.375,
+      "throughput_samples_per_sec": 60.4,
+      "peak_rss_mb": 1037.1
+    },
+    "official_val": {
+      "path": "artifacts\\embeddings_official_val.npz",
+      "source_path": "data\\processed\\official_val.jsonl",
+      "source_sha256": "711d25408f753f90182351b603179db53e83df45cca9303d17535ef30f27c4f0",
+      "cache_sha256": "ec93feb7479b478724c8bba028b6eb235857b4fbcef7af9d8315975069126a3e",
+      "n_samples": 93,
+      "shape": [
+        93,
+        768
+      ],
+      "dtype": "float32",
+      "extraction_sec": 1.489,
+      "throughput_samples_per_sec": 62.46,
+      "peak_rss_mb": 1038.6
+    },
+    "synthetic_train": {
+      "path": "artifacts\\embeddings_synthetic_train.npz",
+      "source_path": "data\\processed\\synthetic_train.jsonl",
+      "source_sha256": "1f35b55a40b4b337f29de176600ead0f677962791ffb2d7d1170255c77e3dc40",
+      "cache_sha256": "da5c608eb8a745bd76b9eb79d2e287a41cf91674e68c5b5f0133cf3a40bad23b",
+      "n_samples": 1999,
+      "shape": [
+        1999,
+        768
+      ],
+      "dtype": "float32",
+      "extraction_sec": 35.751,
+      "throughput_samples_per_sec": 55.91,
+      "peak_rss_mb": 1053.3
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "experiment": "E1",
+  "description": "Frozen ModernBERT-base + StandardScaler + SVR on official_train only",
+  "seed": 42,
+  "encoder": {
+    "model_id": "AI-Sweden-Models/ModernBERT-base",
+    "model_revision": "0bf738233da3c1bd32bc88cdbeb2c2c01dbac0eb",
+    "pooling": "attention_mask_mean",
+    "max_length": 128
+  },
+  "regressor": {
+    "pipeline": [
+      "StandardScaler()",
+      "SVR(C=1.0, kernel='rbf', epsilon=0.1)"
+    ],
+    "weighting": "uniform (all 1.0)"
+  },
+  "training_data": {
+    "splits": [
+      "official_train"
+    ],
+    "n_official": 385,
+    "n_synthetic": 0,
+    "n_total": 385,
+    "good_fraction": 0.4987,
+    "dataset_sha256": {
+      "official_train": "d00d23fc098b501f297a2a9d3f282bb7393365e953afb893e4b081c1153c3033"
+    }
+  },
+  "train_runtime_sec": 0.045,
+  "artifact_path": "artifacts\\e1_svr.joblib",
+  "artifact_size_bytes": 2257790,
+  "val_metrics": {
+    "spearman": 0.30873996587557395,
+    "roc_auc": 0.6558741905642923,
+    "mae": 0.25699403414717803,
+    "rmse": 0.28543635635161,
+    "mean_pred": 0.6419299865762407,
+    "std_pred": 0.16689908502723816,
+    "mae_good": 0.2608926444274368,
+    "mae_poor": 0.2530106714695224,
+    "mean_pred_good": 0.6948356512312983,
+    "mean_pred_poor": 0.5878741987765083,
+    "min_pred": 0.01732241153127212,
+    "max_pred": 1.0
+  },
+  "dependencies": {
+    "python": "3.13.7",
+    "torch": "2.9.0+cpu",
+    "transformers": "5.17.0",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.1",
+    "numpy": "2.1.1",
+    "joblib": "1.5.3"
+  }
+}

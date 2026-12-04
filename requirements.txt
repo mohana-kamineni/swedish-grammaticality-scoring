@@ -1,0 +1,11 @@
+# Tested on Python 3.13.7 (CPU-only PyTorch)
+torch==2.9.0
+transformers==5.17.0
+scikit-learn==1.8.0
+scipy==1.17.1
+numpy==2.1.1
+joblib==1.5.3
+huggingface-hub==1.31.0
+psutil==7.2.2
+safetensors==0.8.0
+tokenizers==0.23.2
