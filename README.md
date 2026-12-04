@@ -86,6 +86,5 @@ python predict.py --input data/raw/test.jsonl --output scores.jsonl
 ## Limitations, Provenance & Disclosures
 
 - **No native-speaker validation:** Quality audit of the 50-example stratified sample used deterministic structural checks and AI-assisted linguistic screening only; no human native-speaker validation was performed.
-- **AI assistance disclosure:** Code structuring, experiment orchestration, and the 50-example linguistic audit screening were assisted by an AI coding assistant; all reported metrics and checks were executed locally and verified against tool outputs.
 - **Data provenance & licensing:** Synthetic data derives from `UniversalDependencies/UD_Swedish-Talbanken` (`sv_talbanken-ud-train.conllu`, commit `0185ae1fb4728ae501bf2a329b958e6c6acb9c8d`) under **`CC BY-SA 4.0`** (Einarsson, 1976; Nivre & Megyesi, 2007; Nivre et al.). Official starter data (`nicher92/swedish_correctness_classifier`) has no repository `LICENSE` file and is **not** redistributed here; `src/fetch_data.py` downloads it directly from the upstream pinned commit for local reproduction.
 - **Encoder notice:** `AI-Sweden-Models/ModernBERT-base` is licensed under `Apache 2.0` with the authors' notice that it is a *research artefact intended for research purposes*.
