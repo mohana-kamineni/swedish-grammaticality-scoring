@@ -49,10 +49,10 @@ All models share the identical frozen encoder, pooling strategy, unweighted `Sta
 | **E2** | `0.2665` | `0.3480` [`0.1745`, `0.5048`] | `0.6544` | `0.2690` [`0.2476`, `0.2921`] | `0.2957` |
 | **E2-W** *(selected)* | **`0.3221`** | `0.3854` [`0.2175`, `0.5353`] | `0.6728` | `0.2629` [`0.2407`, `0.2860`] | `0.2921` |
 
-- **Paired bootstrap differences (2,000 sentence-level resamples, `seed=42`, independence assumed):**
-  - `E2 − E1`: Spearman diff `-0.0404` (`95% CI [-0.1856, +0.0995]`), MAE diff `+0.0078` (`[-0.0094, +0.0251]`).
-  - `E2-W − E1`: Spearman diff `-0.0024` (`95% CI [-0.1282, +0.1201]`), MAE diff `+0.0016` (`[-0.0141, +0.0168]`).
-- **Key finding:** Unweighted synthetic augmentation (`E2`) degraded both validation and test metrics due to domain/class-balance shift; source-balanced SVR weighting (`E2-W`) neutralized this degradation and performed on par with `E1`, with no statistically significant gain over `E1` on the 120-example test set.
+- **Observed differences with paired bootstrap 95% CIs (2,000 sentence-level resamples, `seed=42`, independence assumed):**
+  - `E2 − E1`: observed Spearman diff `-0.0411` (`95% CI [-0.1856, +0.0995]`), observed MAE diff `+0.0079` (`95% CI [-0.0094, +0.0251]`).
+  - `E2-W − E1`: observed Spearman diff `-0.0037` (`95% CI [-0.1282, +0.1201]`), observed MAE diff `+0.0018` (`95% CI [-0.0141, +0.0168]`).
+- **Key finding:** Unweighted synthetic augmentation (`E2`) degraded both validation and test metrics due to domain/class-balance shift; source-balanced SVR weighting (`E2-W`) recovered performance close to the baseline (`E1`), with no statistically significant gain over `E1` on the 120-example test set.
 - **Throughput (E2-W, `predict.py` on local HF cache, Intel Core Ultra 7 255H CPU, 16 threads, `batch_size=8`):** Official starter `evaluate.py` measured **`525 samples/min`** (`13.7s` end-to-end including model loading; initial HF weight download excluded). Separate 3-run median timing measured `13.101s` (`549.6 samples/min`).
 
 ## Reproduction from Scratch
